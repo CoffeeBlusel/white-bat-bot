@@ -1,12 +1,15 @@
+const path = require("path");
 const Database = require("better-sqlite3");
-const db = new Database("database.db");
+
+const dbPath = path.join(__dirname, "bot.db"); 
+const db = new Database(dbPath);
 
 db.prepare(`
 CREATE TABLE IF NOT EXISTS levels (
     userId TEXT PRIMARY KEY,
-    xp INTEGER NOT NULL DEFAULT 0,
-    level INTEGER NOT NULL DEFAULT 0
-)
+    xp INTEGER DEFAULT 0,
+    level INTEGER DEFAULT 0
+);
 `).run();
 
 module.exports = db;
