@@ -1,15 +1,16 @@
 {
   "name": "white-bat-bot",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Discord bot for the Coffee House server",
   "license": "ISC",
   "author": "CoffeeBlusel",
   "type": "commonjs",
-  "main": "index.js",
+  "main": "src/index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node src/index.js"
   },
   "dependencies": {
+    "better-sqlite3": "^12.10.0",
     "discord.js": "^14.25.1"
   },
   "devDependencies": {

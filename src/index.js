@@ -1,11 +1,23 @@
 // Require necessary modules (discord.js, token from config, etc.)
 const fs = require('node:fs');
 const path = require('node:path');
-const { Client, Collection, Events, GatewayIntentBits, MessageFlags } = require('discord.js');
-const { discord_token } = require('./config.json');
+const { Client, Collection, Events, GatewayIntentBits, MessageFlags, Partials } = require('discord.js');
+const { discord_token } = require('../config.json');
 
 // Create a new client
-const client = new Client({ intents: [GatewayIntentBits.Guilds] });
+const client = new Client({
+    intents: [
+        GatewayIntentBits.Guilds,
+        GatewayIntentBits.GuildMessages,
+        GatewayIntentBits.GuildMessageReactions,
+        GatewayIntentBits.GuildMembers
+    ],
+    partials: [
+        Partials.Message,
+        Partials.Reaction,
+        Partials.User
+    ]
+});
 
 client.once(Events.ClientReady, (readyClient) => {
 	console.log(`Bot is online! Logged in as ${readyClient.user.tag}`);
